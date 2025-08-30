@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel de Controle</title>
+</head>
+<body>
+  <h2>Controle do Placar</h2>
+  <form id="form">
+    <label>Time 1: <input type="text" id="time1"></label><br>
+    <label>Placar 1: <input type="number" id="placar1"></label><br>
+    <label>Time 2: <input type="text" id="time2"></label><br>
+    <label>Placar 2: <input type="number" id="placar2"></label><br>
+    <label>Tempo: <input type="text" id="tempo"></label><br>
+    <button type="submit">Atualizar</button>
+  </form>
+
+  <script>
+    async function carregar() {
+      const res = await fetch("/api/dados");
+      const dados = await res.json();
+      document.getElementById("time1").value = dados.time1;
+      document.getElementById("time2").value = dados.time2;
+      document.getElementById("placar1").value = dados.placar1;
+      document.getElementById("placar2").value = dados.placar2;
+      document.getElementById("tempo").value = dados.tempo;
+    }
+
+    document.getElementById("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const body = {
+        time1: document.getElementById("time1").value,
+        time2: document.getElementById("time2").value,
+        placar1: parseInt(document.getElementById("placar1").value),
+        placar2: parseInt(document.getElementById("placar2").value),
+        tempo: document.getElementById("tempo").value
+      };
+      await fetch("/api/dados", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+    });
+
+    carregar();
+  </script>
+</body>
+</html>

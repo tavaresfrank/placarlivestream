@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Placar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="placar">
+    <h1 id="time1"></h1>
+    <span id="placar1"></span> x <span id="placar2"></span>
+    <h1 id="time2"></h1>
+    <p id="tempo"></p>
+  </div>
+
+  <script>
+    async function carregar() {
+      const res = await fetch("/api/dados");
+      const dados = await res.json();
+      document.getElementById("time1").innerText = dados.time1;
+      document.getElementById("time2").innerText = dados.time2;
+      document.getElementById("placar1").innerText = dados.placar1;
+      document.getElementById("placar2").innerText = dados.placar2;
+      document.getElementById("tempo").innerText = dados.tempo;
+    }
+    setInterval(carregar, 2000);
+    carregar();
+  </script>
+</body>
+</html>
